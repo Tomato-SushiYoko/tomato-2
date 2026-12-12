@@ -432,6 +432,25 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
 @media (prefers-reduced-motion:reduce){.card .photo img,.tomato,.brand:hover img,.progress .rice.run{animation:none!important}.sparkle{display:none}}
 
 
+/* ---- seasonal garapon cover (first visit, until 12/31) ---- */
+.intro .gp-c{display:none}
+.gp-intro .intro{animation-delay:4s}
+.gp-intro .intro .half{animation-delay:3.2s}
+.gp-intro .intro .intro-c.std{display:none}
+.gp-intro .intro .gp-c{display:grid;animation-delay:2.95s}
+.gp-intro .intro .intro-skip{animation-delay:2.95s}
+.gpi{width:min(64vmin,400px);aspect-ratio:1;border-radius:50%;background:#fffaf3;display:grid;place-items:center;box-shadow:0 20px 50px -18px rgba(0,0,0,.55);animation:gi-pop .45s cubic-bezier(.2,.9,.3,1.3) both}
+.gpi svg{width:86%;height:auto;display:block;overflow:visible}
+.gpi .idrum{transform-box:view-box;transform-origin:160px 120px;animation:gi-spin 1.7s cubic-bezier(.3,0,.2,1) .15s both}
+.gpi .iball{transform-box:view-box;fill:var(--gpb,#f0c24b);animation:gi-ball 1.1s linear 1.7s both}
+.gpi .iconf rect{transform-box:fill-box;animation:gi-conf 1.3s ease-out 1.95s both}
+.gpi .iconf rect:nth-child(2n){animation-delay:2.05s}.gpi .iconf rect:nth-child(3n){animation-delay:2.15s}
+.gp-c .intro-name{font-size:clamp(20px,3.8vmin,32px);animation-delay:2.1s}
+@keyframes gi-pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes gi-spin{from{transform:rotate(0)}to{transform:rotate(1080deg)}}
+@keyframes gi-ball{0%{opacity:0;transform:translate(0,-6px)}10%{opacity:1;transform:translate(0,0)}45%{opacity:1;transform:translate(6px,58px)}60%{transform:translate(14px,44px)}75%{transform:translate(22px,60px)}87%{transform:translate(31px,54px)}100%{opacity:1;transform:translate(40px,62px)}}
+@keyframes gi-conf{0%{opacity:0;transform:translateY(-14px) rotate(0)}15%{opacity:1}100%{opacity:1;transform:translateY(46px) rotate(220deg)}}
+
 /* ---- opening cover ---- */
 .intro{position:fixed;inset:0;z-index:300;display:grid;place-items:center;overflow:hidden;cursor:pointer;animation:i-end .01s linear 2.9s forwards}
 .no-intro .intro{display:none}
@@ -518,12 +537,38 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
 </style>
 </head>
 <body>
-<script>try{if((sessionStorage.getItem('t2intro')&&!/[?&]scroll\b/.test(location.search))||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('no-intro')}catch(e){}</script>
+<script>try{var _d=document.documentElement;if((sessionStorage.getItem('t2intro')&&!/[?&]scroll\b/.test(location.search))||matchMedia('(prefers-reduced-motion: reduce)').matches)_d.classList.add('no-intro');else if(Date.now()<Date.parse('2027-01-01T00:00:00-05:00')&&!localStorage.getItem('t2gara')){_d.classList.add('gp-intro');_d.style.setProperty('--gpb',['#f0c24b','#d42a1f','#2e7d5b','#3b5bdb','#ffffff'][Math.floor(Math.random()*5)])}}catch(e){}</script>
 <div class="intro" id="intro" aria-hidden="true">
   <div class="half l"></div><div class="half r"></div>
-  <div class="intro-c">
+  <div class="intro-c std">
     <img src="../images/logo-512.webp" alt="" width="400" height="400" fetchpriority="high">
     <div class="intro-name">Tomato2<span>.</span></div>
+  </div>
+  <div class="intro-c gp-c">
+    <div class="gpi">
+      <svg viewBox="0 0 320 300" aria-hidden="true">
+        <defs>
+          <linearGradient id="igold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d27a"/><stop offset=".55" stop-color="#d9a441"/><stop offset="1" stop-color="#b37d22"/></linearGradient>
+          <linearGradient id="iwood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7b862"/><stop offset="1" stop-color="#c48b33"/></linearGradient>
+        </defs>
+        <path d="M160 140 L128 262 L146 262 L160 196 L174 262 L192 262 Z" fill="#e9e4da" stroke="#bdb4a6" stroke-width="2"/>
+        <path d="M40 262 L280 262 L262 288 L58 288 Z" fill="url(#iwood)"/>
+        <rect x="70" y="246" width="150" height="18" rx="4" fill="#f6efe4" stroke="#c48b33" stroke-width="3"/>
+        <circle cx="178" cy="255" r="7" fill="#c0392b"/><circle cx="196" cy="256" r="7" fill="#2e7d5b"/>
+        <g class="idrum">
+          <polygon points="160,40 217,63 240,120 217,177 160,200 103,177 80,120 103,63" fill="url(#igold)" stroke="#9a6a1a" stroke-width="3"/>
+          <polygon points="160,62 201,79 218,120 201,161 160,178 119,161 102,120 119,79" fill="none" stroke="#fff3c9" stroke-opacity=".55" stroke-width="3"/>
+          <g stroke="#9a6a1a" stroke-opacity=".35" stroke-width="2"><line x1="160" y1="40" x2="160" y2="200"/><line x1="80" y1="120" x2="240" y2="120"/><line x1="103" y1="63" x2="217" y2="177"/><line x1="217" y1="63" x2="103" y2="177"/></g>
+          <circle cx="160" cy="120" r="14" fill="#f6efe4" stroke="#9a6a1a" stroke-width="3"/>
+          <rect x="160" y="114" width="78" height="12" rx="6" fill="#8a5a17"/>
+          <rect x="230" y="96" width="14" height="40" rx="7" fill="#5b3a0e"/>
+          <rect x="88" y="168" width="22" height="12" rx="4" fill="#9a6a1a"/>
+        </g>
+        <circle class="iball" cx="99" cy="182" r="12" stroke="#7a5312" stroke-width="2"/>
+        <g class="iconf"><rect x="52" y="36" width="8" height="13" fill="#c0392b"/><rect x="256" y="26" width="8" height="13" fill="#d9a441"/><rect x="30" y="104" width="7" height="11" fill="#2e7d5b"/><rect x="278" y="140" width="7" height="11" fill="#c0392b"/><rect x="108" y="10" width="7" height="11" fill="#3b5bdb"/><rect x="204" y="6" width="7" height="11" fill="#2e7d5b"/><rect x="14" y="60" width="7" height="11" fill="#d9a441"/><rect x="296" y="70" width="7" height="11" fill="#3b5bdb"/><rect x="150" y="-6" width="8" height="13" fill="#c0392b"/><rect x="284" y="200" width="7" height="11" fill="#d9a441"/><rect x="24" y="170" width="7" height="11" fill="#3b5bdb"/></g>
+      </svg>
+    </div>
+    <div class="intro-name">ガラポン抽選会 <span>12/20〜12/31</span></div>
   </div>
   <div class="intro-skip">タップでスキップ</div>
 </div>
@@ -932,11 +977,13 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
     if(root.classList.contains('no-intro')){intro.remove()}
     else{
       try{sessionStorage.setItem('t2intro','1')}catch(e){}
+      const gp=root.classList.contains('gp-intro');
+      if(gp){try{localStorage.setItem('t2gara','1')}catch(e){}}
       root.style.overflow='hidden';
       const end=()=>{if(!intro.isConnected)return;intro.remove();root.style.overflow=''};
       intro.addEventListener('click',()=>{intro.classList.add('skip');setTimeout(end,380)});
       addEventListener('keydown',function k(e){if(e.key==='Escape'||e.key==='Enter'||e.key===' '){intro.classList.add('skip');setTimeout(end,380);removeEventListener('keydown',k)}});
-      setTimeout(end,3000);
+      setTimeout(end,gp?4100:3000);
     }
   }
 
