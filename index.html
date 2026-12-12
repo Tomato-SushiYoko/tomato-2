@@ -537,7 +537,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
 </style>
 </head>
 <body>
-<script>try{var _d=document.documentElement;if((sessionStorage.getItem('t2intro')&&!/[?&]scroll\b/.test(location.search))||matchMedia('(prefers-reduced-motion: reduce)').matches)_d.classList.add('no-intro');else if(Date.now()<Date.parse('2027-01-01T00:00:00-05:00')&&!localStorage.getItem('t2gara')){_d.classList.add('gp-intro');_d.style.setProperty('--gpb',['#f0c24b','#d42a1f','#2e7d5b','#3b5bdb','#ffffff'][Math.floor(Math.random()*5)])}}catch(e){}</script>
+<script>try{var _d=document.documentElement,_g=/[?&]garapon\b/.test(location.search);if(!_g&&((sessionStorage.getItem('t2intro')&&!/[?&]scroll\b/.test(location.search))||matchMedia('(prefers-reduced-motion: reduce)').matches))_d.classList.add('no-intro');else if(Date.now()<Date.parse('2027-01-01T00:00:00-05:00')&&(_g||!localStorage.getItem('t2gara'))){_d.classList.add('gp-intro');_d.style.setProperty('--gpb',['#f0c24b','#d42a1f','#2e7d5b','#3b5bdb','#ffffff'][Math.floor(Math.random()*5)])}}catch(e){}</script>
 <div class="intro" id="intro" aria-hidden="true">
   <div class="half l"></div><div class="half r"></div>
   <div class="intro-c std">
