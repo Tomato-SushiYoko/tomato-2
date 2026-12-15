@@ -614,6 +614,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
 </nav>
 
 <main id="main">
+  <div id="t2-notice" role="status" hidden></div>
   <!-- HERO -->
   <section class="hero" id="top">
     <canvas class="sparkle" id="sparkle" aria-hidden="true" data-ends="2027-01-01T00:00:00-05:00"></canvas>
@@ -712,6 +713,8 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
     </div>
   </section>
 
+  <section class="block t2-sec" id="t2-events" aria-label="Events" hidden></section>
+
   <!-- QUICK ACTIONS -->
   <div class="wrap">
     <nav class="quick reveal" aria-label="Quick actions">
@@ -732,6 +735,8 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
   </section>
 
   <!-- WHAT YOU WILL FIND -->
+  <section class="block t2-sec" id="t2-sales" aria-label="Specials" hidden></section>
+
   <section class="block" id="find" aria-labelledby="find-h">
     <div class="wrap">
       <div class="head reveal">
@@ -792,6 +797,8 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
 
 
   <!-- PARTY SUSHI -->
+  <section class="block t2-sec" id="t2-arrivals" aria-label="New arrivals" hidden></section>
+
   <section class="block" id="party" aria-labelledby="party-h">
     <div class="wrap">
       <div class="head reveal"><div><span class="eyebrow">Now accepting orders</span><h2 id="party-h">Sushi Party Platters</h2><p>Sushi party platters for pickup in Alpharetta, an easy drive from Roswell. Choose your platters, then call us to place the order.</p></div></div>
@@ -1311,5 +1318,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',begin);else begin();
 })();
 </script>
+<script src="t2-config.js"></script>
+<script src="t2-content.js" defer></script>
 </body>
 </html>
