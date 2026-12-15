@@ -147,6 +147,7 @@ h1,.brandmark{font-family:var(--serif);font-weight:600}
 .meta-row{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:14px;color:var(--muted)}
 .meta-row b{color:var(--ink);font-weight:600}
 .hero-photo{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:#e9e3d9;box-shadow:0 30px 60px -30px rgba(28,26,25,.45);cursor:pointer}
+.hero-photo picture{display:block;width:100%;height:100%}
 .hero-photo img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
 .hero-photo:hover img{transform:scale(1.03)}
 .badge{position:absolute;left:16px;bottom:16px;right:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:16px;padding:12px 14px;font-size:14px}
@@ -266,6 +267,9 @@ h2{font-family:var(--serif);font-size:clamp(34px,5vw,58px);line-height:1.02;lett
 .info dd{margin:0}
 .info a{font-weight:600}
 .panel.dark p{color:rgba(251,246,238,.78);margin:0 0 22px}
+.panel.dark .btn-red{background:var(--red);color:#fff}
+.panel.dark .btn-red:hover{background:#b81f16}
+.panel.dark .cta-row{display:flex;flex-wrap:wrap;gap:10px}
 @media (max-width:760px){.visit{grid-template-columns:1fr}.info div{grid-template-columns:76px 1fr}}
 
 .storefront{position:relative;margin:0 0 var(--gap);border-radius:var(--radius);overflow:hidden;aspect-ratio:2/1;background:#e4ddd2;box-shadow:0 1px 0 var(--line),0 10px 30px -22px rgba(28,26,25,.4)}
@@ -629,7 +633,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
         </div>
       </div>
       <div class="hero-photo reveal" role="button" tabindex="0" aria-label="Open: Made fresh, every morning" data-open="story-chef">
-        <img src="https://sushiyokoatl.com/images/chef_tuna.jpeg" alt="Chef Tomo smiling while breaking down a whole tuna at SushiYOKO" width="1750" height="2187" fetchpriority="high">
+        <picture><source type="image/webp" srcset="images/chef-tuna-640.webp 640w, images/chef-tuna-1100.webp 1100w" sizes="(max-width:760px) 92vw, 560px"><img src="images/chef-tuna-1100.jpg" alt="Chef Tomo smiling while breaking down a whole tuna at SushiYOKO" width="1100" height="1375" fetchpriority="high" decoding="async"></picture>
         <div class="badge"><span><b>Chef Tomo · Since 1996</b>35+ years of Japanese cooking</span><span class="plus" aria-hidden="true">+</span></div>
       </div>
     </div>
@@ -885,6 +889,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
           <p>Tomato2 is a destination in its own right. Come for lunch to go, stock the pantry, or pick up dinner on the way home.</p>
           <div class="cta-row">
             <a class="btn btn-red" href="tel:7702637838">Call to Order</a>
+            <a class="btn btn-light" href="https://www.google.com/search?q=Tomato+2+Japanese+Grocery+Alpharetta#lrd=0x88f5a0acca932907:0xff9e0543a05e5204,3" target="_blank" rel="noopener">★ Review us on Google</a>
           </div>
         </div>
       </div>
@@ -939,6 +944,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:12px;letter-spacing:.12em;text-tr
         <h4>Tomato2</h4>
         <ul>
           <li><a href="tel:7702637838">Call to Order</a></li>
+          <li><a href="https://www.google.com/search?q=Tomato+2+Japanese+Grocery+Alpharetta#lrd=0x88f5a0acca932907:0xff9e0543a05e5204,3" target="_blank" rel="noopener">Write a Google review</a></li>
           <li><a href="https://www.instagram.com/sushiyoko_tomato2/" target="_blank" rel="noopener">Instagram</a></li>
           <li><a href="#visit">Visit</a></li>
           <li><a href="https://sushiyokoatl.com/accessibility">Accessibility</a></li>
